@@ -1,0 +1,9 @@
+node_modules
+package-lock.json
+.next/
+out/
+build/
+next-env.d.ts
+public/
+prettier
+eslint.config.mjs
