@@ -25,14 +25,18 @@ const eslintConfig = defineConfig([
           maxBOF: 0,
         },
       ],
-      'max-len': ['error', { code: 80 }],
+      "max-len": [
+        "error",
+        {
+          code: 80,
+          ignoreUrls: true
+        },
+      ],
       'eol-last': 'error',
       'semi-spacing': ['error', { before: false, after: true }],
     },
   },
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     '.next/**',
     'out/**',
     'build/**',
