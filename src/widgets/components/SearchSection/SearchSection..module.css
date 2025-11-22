@@ -1,0 +1,15 @@
+.searchSection {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-bottom: 1px solid white;
+}
+
+.form {
+  width: fit-content;
+  display: flex;
+  gap: 1rem;
+}
