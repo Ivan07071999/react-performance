@@ -1,6 +1,7 @@
+import { dataTypes } from '@/shared/types/responseType';
 import './Table.css';
 
-const Table = ({ data }) => {
+const Table = ({ data }: { data: dataTypes[] }) => {
   return (
     <table className="table">
       <thead>
@@ -12,7 +13,7 @@ const Table = ({ data }) => {
         </tr>
       </thead>
       <tbody>
-        {data.map((country, index: number) => (
+        {data.map((country: dataTypes, index: number) => (
           <tr key={index}>
             <td>{country.year ?? 'N/A'}</td>
             <td>{country.population ?? 'N/A'}</td>

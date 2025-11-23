@@ -46,8 +46,8 @@
   color: #333;
 }
 
-.item-content .iso,
-.item-content .population {
+.iso,
+.population {
   color: #666;
   font-size: 0.9rem;
 }
