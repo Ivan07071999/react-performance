@@ -1,50 +1,72 @@
 'use client';
-//import fetchData from '@/entities/api/getCountries';
-import { use, useEffect, useMemo, useState } from 'react';
+import { use, useMemo, useState } from 'react';
 import './CountryElement.css';
 import Table from '../table/Table';
 import SearchSection from '@/widgets/components/SearchSection/SearchSection';
 import fetchData from '@/entities/api/getCountries';
+import { countriesType } from '@/shared/types/responseType';
+import {
+  filterByName, filterByYear,
+  sortByPopulation
+} from '@/features/dataFiltering/dataFilretung';
 import Select from '@/shared/ui/Select/Select';
+import MyButton from '@/shared/ui/MyButton/MyButton';
 
 const CountryElement = () => {
   const getData = use(fetchData);
 
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [year, setYear] = useState<string>('');
-
-  const countries = useMemo(() => {
+  const transformedData = useMemo(() => {
     if (!getData) return [];
     return Object.entries(getData)
-      .filter(([key]) => key.toLowerCase().includes(searchQuery.toLowerCase()))
       .map(([key, value]) => ({
         name: key,
         ...value,
       }));
-  }, [getData, searchQuery]);
+  }, [getData]);
+  console.log('data', transformedData);
 
-  //console.log(countries);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [yearValue, setYearValue] = useState<string>('');
+  const [populationSort, setPopulationSort] = useState<string>('');
 
-  const findForYear = () => {
-    [...countries].map((item) => item.data
-      .find((item) => item.year === Number(year)));
-    console.log('fds', year);
+  const filteredCountries = useMemo(() => {
+    if (!transformedData) return [];
+    let result: countriesType[] = transformedData;
+
+    result = filterByName(result, searchQuery);
+    result = filterByYear(result, yearValue);
+    result = sortByPopulation(result, populationSort);
+    console.log('result', result);
+
+    return result;
+  }, [populationSort, searchQuery, transformedData, yearValue]);
+
+  const handleSortByPopulation = () => {
+    if (populationSort !== 'up') {
+      setPopulationSort('up');
+    } else {
+      setPopulationSort('down');
+    }
   };
 
-  useEffect(() => {
-    console.log(year);
-    findForYear();
-  }, [year]);
+  const resetSortedValue = () => {
+    setSearchQuery('');
+    setYearValue('');
+    setPopulationSort('');
+  };
 
   return (
     <>
       <SearchSection setSearchQuery={setSearchQuery} />
       <div className="list">
         <Select
-          data={countries[1].data}
-          setYear={setYear}
+          data={transformedData[0].data}
+          yearValue={yearValue}
+          setYearValue={setYearValue}
         />
-        {countries.map((country) => (
+        <MyButton onClick={handleSortByPopulation}>Sort by population</MyButton>
+        <MyButton onClick={resetSortedValue}>Reset</MyButton>
+        {filteredCountries.map((country) => (
           <details name="fag" className="list-item" key={country.name}>
             <summary className="item-content">
               <strong className="name">{country.name}</strong>

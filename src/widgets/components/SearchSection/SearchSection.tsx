@@ -6,8 +6,12 @@ import { useState } from 'react';
 type SearchSectionProps = {
   setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
 };
-const SearchSection = ({ setSearchQuery }: SearchSectionProps) => {
+
+const SearchSection = ({
+  setSearchQuery }: SearchSectionProps) => {
+
   const [inputValue, setInputValue] = useState<string>('');
+
   const handleSearch = () => {
     setSearchQuery(inputValue);
   };

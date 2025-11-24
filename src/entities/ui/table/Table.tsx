@@ -2,6 +2,7 @@ import { dataTypes } from '@/shared/types/responseType';
 import './Table.css';
 
 const Table = ({ data }: { data: dataTypes[] }) => {
+
   return (
     <table className="table">
       <thead>
