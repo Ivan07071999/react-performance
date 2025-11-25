@@ -79,3 +79,11 @@
   color: #555;
   line-height: 1.6;
 }
+
+.filtered-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0.5rem 0;
+}
