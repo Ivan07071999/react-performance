@@ -1,5 +1,7 @@
+import './Skeleton.css';
+
 const Skeleton = () => {
-  return <h2>🌀 Loading...</h2>;
+  return <div className="spinner" style={{zIndex: '9999'}}></div>;
 };
 
 export default Skeleton;

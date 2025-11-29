@@ -8,15 +8,14 @@
 
 tr {
   text-align: center;
-
 }
 
 th {
   border: 2px solid black;
-
+  padding: 2px;
 }
 
 td {
   border: 2px solid black;
-
+  padding: 2px;
 }

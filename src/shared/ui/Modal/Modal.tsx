@@ -1,15 +1,38 @@
 'use client';
-import { PropsWithChildren, useState } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 import './Modal.css';
 
 type ModalProps = {
   isOpen: boolean;
-  onClose: () => void
-}
+  onClose: () => void;
+};
 
-const Modal = ({isOpen, onClose, children}: PropsWithChildren<ModalProps>) => {
-  const[isMounted] = useState(() => typeof window !== 'undefined');
+const Modal = ({
+  isOpen,
+  onClose,
+  children,
+}: PropsWithChildren<ModalProps>) => {
+  const [isMounted] = useState(() => typeof window !== 'undefined');
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      const handleEscape = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          onClose();
+        }
+      };
+      document.addEventListener('keydown', handleEscape);
+
+      return () => {
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', handleEscape);
+      };
+    } else {
+      document.body.style.overflow = '';
+    }
+  }, [isOpen, onClose]);
 
   if (!isOpen || !isMounted) {
     return null;
@@ -23,7 +46,6 @@ const Modal = ({isOpen, onClose, children}: PropsWithChildren<ModalProps>) => {
         <button className="close-button" onClick={onClose}>
           ✕
         </button>
-        <p>Select new options:</p>
         <div className="modal-content">{children}</div>
       </div>
     </div>,

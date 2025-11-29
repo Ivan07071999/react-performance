@@ -1,13 +1,19 @@
 .modal {
-  width: 320px;
-  height: 280px;
-  padding: 1rem;
+  width: fit-content;
+  max-width: 90vw;
+  max-height: 70%;
+  padding: 1.5rem;
   box-sizing: border-box;
-  border: 1px solid white;
+  border: 2px solid black;
   border-radius: 8px;
-  top: 15%;
-  margin: 15% auto;
-  background-color: black;
+  background-color: whitesmoke;
+  position: fixed;
+  top: 10%;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  color: black;
 }
 
 .modal-content {
@@ -17,32 +23,74 @@
   margin-top: 16px;
   gap: 5px;
   padding: 8px;
+  flex: 1;
 }
 
 .close-button {
   width: 30px;
   height: 30px;
-  border: 1px solid #fff;
+  border: 1px solid black;
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  margin-left: 255px;
-  &:hover {
-    transform: translateY(-2px);
-  }
-  transition: 0.3s ease;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: black;
+}
+
+.close-button:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .modal-overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  background: black;
-  opacity: 0.9;
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 input {
   margin-right: 5px;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-overlay {
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal {
+  animation: modalSlideIn 0.3s ease-out;
 }
