@@ -1,0 +1,12 @@
+.searchSection {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+}
+
+.form button {
+  flex: none;
+}

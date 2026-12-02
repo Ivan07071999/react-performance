@@ -1,6 +1,7 @@
 'use client';
-import { PropsWithChildren, useEffect, useState } from "react";
-import ReactDOM from "react-dom";
+
+import { useEffect, useState, type PropsWithChildren } from 'react';
+import ReactDOM from 'react-dom';
 import './Modal.css';
 
 type ModalProps = {
@@ -8,18 +9,18 @@ type ModalProps = {
   onClose: () => void;
 };
 
-const Modal = ({
+export function Modal({
   isOpen,
   onClose,
   children,
-}: PropsWithChildren<ModalProps>) => {
+}: PropsWithChildren<ModalProps>) {
   const [isMounted] = useState(() => typeof window !== 'undefined');
 
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
+      const handleEscape = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
           onClose();
         }
       };
@@ -29,28 +30,32 @@ const Modal = ({
         document.body.style.overflow = '';
         document.removeEventListener('keydown', handleEscape);
       };
-    } else {
-      document.body.style.overflow = '';
     }
+
+    document.body.style.overflow = '';
   }, [isOpen, onClose]);
 
   if (!isOpen || !isMounted) {
     return null;
   }
 
-  const portal = document.body;
-
   return ReactDOM.createPortal(
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="close-button" onClick={onClose}>
-          ✕
+      <div
+        className="modal"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="close-button"
+          onClick={onClose}
+          aria-label="Close"
+        >
+          ×
         </button>
         <div className="modal-content">{children}</div>
       </div>
     </div>,
-    portal
+    document.body
   );
-};
-
-export default Modal;
+}
